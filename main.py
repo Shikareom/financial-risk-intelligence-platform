@@ -1,3 +1,4 @@
+import argparse
 import json
 from pathlib import Path
 
@@ -7,94 +8,95 @@ from src.sec_data import (
     ACCESSION
 )
 
-from src.financial_metrics import (
-    percentage_change,
-    profit_margin,
-    debt_to_assets,
-    current_ratio
-)
-
-from src.metric_runner import run_metric
+from src.indian_data import extract_indian_financials
+from src.analysis import analyze_financials
 
 
-# Load real company data
+def build_report(market):
 
-company = load_company_facts(
-    "data/raw/apple/companyfacts.json"
-)
+    if market == "us":
 
-previous = extract_financials(company, 2023)
-current = extract_financials(company, 2024)
+        data = load_company_facts(
+            "data/raw/apple/companyfacts.json"
+        )
+
+        company = data["entityName"]
+        currency = "USD"
+        source = "SEC EDGAR"
+        reference = ACCESSION
+        filename = "apple_analysis.json"
+
+        previous = extract_financials(data, 2023)
+        current = extract_financials(data, 2024)
+
+    elif market == "india":
+
+        company = "Infosys Limited"
+        currency = "INR"
+        source = "Infosys Consolidated Financial Statements"
+        reference = "FY2024 Ind AS"
+        filename = "infosys_analysis.json"
+
+        previous, current = extract_indian_financials(
+            "data/raw/infosys/financials_2024.pdf"
+        )
+
+    else:
+        raise ValueError("Unsupported market.")
+
+    metrics = analyze_financials(previous, current)
+
+    report = {
+        "company": company,
+        "market": market,
+        "currency": currency,
+        "unit": "base currency units",
+        "source": source,
+        "source_reference": reference,
+        "financials": {
+            "2023": previous,
+            "2024": current
+        },
+        "metrics": metrics
+    }
+
+    Path("outputs").mkdir(exist_ok=True)
+
+    output_path = Path("outputs") / filename
+
+    with output_path.open("w", encoding="utf-8") as file:
+
+        json.dump(
+            report,
+            file,
+            indent=4,
+            allow_nan=False
+        )
+
+    print("FINANCIAL RISK INTELLIGENCE PLATFORM")
+    print("------------------------------------")
+    print("Company:", company)
+    print("Market:", market)
+    print("Currency:", currency)
+
+    for name, result in metrics.items():
+        print(f"{name}: {result}")
+
+    print("\nReport saved:", output_path)
+
+    return report
 
 
-# Calculate financial metrics
+if __name__ == "__main__":
 
-metrics = {
-    "Revenue Growth (%)": run_metric(
-        percentage_change,
-        previous["revenue"],
-        current["revenue"]
-    ),
+    parser = argparse.ArgumentParser()
 
-    "Net Profit Margin (%)": run_metric(
-        profit_margin,
-        current["net_profit"],
-        current["revenue"]
-    ),
-
-    "Debt-to-Assets Ratio (%)": run_metric(
-        debt_to_assets,
-        current["total_debt"],
-        current["total_assets"]
-    ),
-
-    "Current Ratio (x)": run_metric(
-        current_ratio,
-        current["current_assets"],
-        current["current_liabilities"]
-    ),
-
-    "Operating Cash Flow Growth (%)": run_metric(
-        percentage_change,
-        previous["operating_cash_flow"],
-        current["operating_cash_flow"]
+    parser.add_argument(
+        "--market",
+        choices=["us", "india"],
+        default="us"
     )
-}
 
+    args = parser.parse_args()
 
-# Display results
-
-print("FINANCIAL RISK INTELLIGENCE PLATFORM")
-print("------------------------------------")
-print("Company:", company["entityName"])
-print("Reporting year: 2024\n")
-
-for name, result in metrics.items():
-    print(f"{name}: {result}")
-
-
-# Generate a structured report
-
-report = {
-    "company": company["entityName"],
-    "source": "SEC EDGAR",
-    "filing_accession": ACCESSION,
-    "currency": "USD",
-    "financials": {
-        "2023": previous,
-        "2024": current
-    },
-    "metrics": metrics
-}
-
-Path("outputs").mkdir(exist_ok=True)
-
-with open(
-    "outputs/apple_analysis.json",
-    "w",
-    encoding="utf-8"
-) as file:
-
-    json.dump(report, file, indent=4, allow_nan=False)
-
-print("\nReport saved: outputs/apple_analysis.json")
+    build_report(args.market)
