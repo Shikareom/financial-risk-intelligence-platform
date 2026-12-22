@@ -1,4 +1,12 @@
-from src.metric_runner import run_metric
+import json
+from pathlib import Path
+
+from src.sec_data import (
+    load_company_facts,
+    extract_financials,
+    ACCESSION
+)
+
 from src.financial_metrics import (
     percentage_change,
     profit_margin,
@@ -6,82 +14,87 @@ from src.financial_metrics import (
     current_ratio
 )
 
-previous = {
-    "revenue": 500,
-    "net_profit": 80,
-    "total_debt": 100,
-    "total_assets": 350,
-    "current_assets": 160,
-    "current_liabilities": 100,
-    "operating_cash_flow": 70
-}
+from src.metric_runner import run_metric
 
-current = {
-    "revenue": 600,
-    "net_profit": "Unknown",
-    "total_debt": 250,
-    "total_assets": 400,
-    "current_assets": 120,
-    "current_liabilities": None,
-    "operating_cash_flow": 30
-}
 
-#provides structured output - dict
+# Load real company data
 
-report = {
+company = load_company_facts(
+    "data/raw/apple/companyfacts.json"
+)
+
+previous = extract_financials(company, 2023)
+current = extract_financials(company, 2024)
+
+
+# Calculate financial metrics
+
+metrics = {
     "Revenue Growth (%)": run_metric(
         percentage_change,
-        previous.get("revenue"),
-        current.get("revenue")
+        previous["revenue"],
+        current["revenue"]
     ),
 
     "Net Profit Margin (%)": run_metric(
         profit_margin,
-        current.get("net_profit"),
-        current.get("revenue")
+        current["net_profit"],
+        current["revenue"]
     ),
 
     "Debt-to-Assets Ratio (%)": run_metric(
         debt_to_assets,
-        current.get("total_debt"),
-        current.get("total_assets")
+        current["total_debt"],
+        current["total_assets"]
     ),
 
     "Current Ratio (x)": run_metric(
         current_ratio,
-        current.get("current_assets"),
-        current.get("current_liabilities")
+        current["current_assets"],
+        current["current_liabilities"]
     ),
 
     "Operating Cash Flow Growth (%)": run_metric(
         percentage_change,
-        previous.get("operating_cash_flow"),
-        current.get("operating_cash_flow")
+        previous["operating_cash_flow"],
+        current["operating_cash_flow"]
     )
 }
 
-print("\nFINANCIAL RISK INTELLIGENCE PLATFORM")
+
+# Display results
+
+print("FINANCIAL RISK INTELLIGENCE PLATFORM")
 print("------------------------------------")
+print("Company:", company["entityName"])
+print("Reporting year: 2024\n")
 
-for metric, result in report.items():
-
-    if result["status"] == "analyzed":
-        print(f"{metric}: {result['value']}")
-
-    else:
-        print(f"{metric}: {result['status']}")
-        print(f"Reason: {result['reason']}")
+for name, result in metrics.items():
+    print(f"{name}: {result}")
 
 
+# Generate a structured report
 
+report = {
+    "company": company["entityName"],
+    "source": "SEC EDGAR",
+    "filing_accession": ACCESSION,
+    "currency": "USD",
+    "financials": {
+        "2023": previous,
+        "2024": current
+    },
+    "metrics": metrics
+}
 
+Path("outputs").mkdir(exist_ok=True)
 
-print("\nFINANCIAL RISK INTELLIGENCE PLATFORM")
-print("------------------------------------")
+with open(
+    "outputs/apple_analysis.json",
+    "w",
+    encoding="utf-8"
+) as file:
 
-for metric, value in report.items():
+    json.dump(report, file, indent=4, allow_nan=False)
 
-    if value is None:
-        print(f"{metric}: Insufficient data")
-    else:
-        print(f"{metric}: {value}")
+print("\nReport saved: outputs/apple_analysis.json")
