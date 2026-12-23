@@ -6,3 +6,12 @@ __pycache__/
 data/raw/
 outputs/
 models/
+
+# Notebook temporary files
+.ipynb_checkpoints/
+
+# Training artifacts
+checkpoints/
+*.safetensors
+*.pt
+*.pth

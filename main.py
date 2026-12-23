@@ -1,6 +1,8 @@
 import argparse
 import json
 from pathlib import Path
+from src.risk_engine import detect_risks
+from src.llm_client import generate_explanation
 
 from src.sec_data import (
     load_company_facts,
@@ -12,7 +14,8 @@ from src.indian_data import extract_indian_financials
 from src.analysis import analyze_financials
 
 
-def build_report(market):
+# def build_report(market):
+def build_report(market, use_llm=False):
 
     if market == "us":
 
@@ -59,6 +62,24 @@ def build_report(market):
         },
         "metrics": metrics
     }
+#new addition
+
+    findings = detect_risks(metrics, previous)
+
+    report["risk_findings"] = findings
+
+    report["anomaly_detection"] = {
+        "status": "not_assessed",
+        "reason": "Validated real-world reference model not available."
+    }
+
+    if use_llm:
+        report["ai_explanation"] = generate_explanation(findings)
+    else:
+        report["ai_explanation"] = {
+            "status": "skipped",
+            "reason": "LLM analysis not requested."
+        }
 
     Path("outputs").mkdir(exist_ok=True)
 
@@ -97,6 +118,12 @@ if __name__ == "__main__":
         default="us"
     )
 
+
+    parser.add_argument(
+        "--llm",
+        action="store_true"
+    )
     args = parser.parse_args()
 
-    build_report(args.market)
+    build_report(args.market, args.llm)
+    
