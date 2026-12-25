@@ -16,3 +16,6 @@ pytest==9.2.0
 PyYAML==6.0.5
 tabulate==0.10.0
 python-dotenv
+
+scikit-learn==1.10.0
+beautifulsoup4==4.15.0
