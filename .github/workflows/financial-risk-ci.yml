@@ -4,6 +4,11 @@ on:
     branches: [main]
   pull_request:
   workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish the tested review image to GHCR
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -106,3 +111,42 @@ jobs:
             exit 1
           }
           python -m risk_suite smoke
+
+      - name: Save the tested image
+        if: github.ref == 'refs/heads/main' && inputs.publish
+        run: docker save -o "$RUNNER_TEMP/review.tar" financial-risk-review:ci
+
+      - name: Transfer the tested image
+        if: github.ref == 'refs/heads/main' && inputs.publish
+        uses: actions/upload-artifact@v7
+        with:
+          name: tested-review
+          path: ${{ runner.temp }}/review.tar
+          if-no-files-found: error
+          retention-days: 1
+          overwrite: true
+
+  publish-review:
+    needs: [core-tests, review-service]
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.publish
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: tested-review
+
+      - name: Publish to GitHub Container Registry
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          docker load -i review.tar
+          image="ghcr.io/${GITHUB_REPOSITORY,,}/review:$GITHUB_SHA"
+          docker tag financial-risk-review:ci "$image"
+          echo "$GH_TOKEN" | docker login ghcr.io -u "$GITHUB_ACTOR" --password-stdin
+          docker push "$image"
+          echo "Published \`$image\`" >> "$GITHUB_STEP_SUMMARY"
