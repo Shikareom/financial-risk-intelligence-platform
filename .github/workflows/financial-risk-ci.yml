@@ -9,6 +9,50 @@ permissions:
   contents: read
 
 jobs:
+  core-tests:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.14'
+          architecture: x64
+      - name: Install core and LangGraph dependencies
+        run: python -m pip install -r requirements.txt -r requirements-workflow.txt pytest
+      - name: Check dependency compatibility
+        run: python -m pip check
+      - name: Run all core tests
+        id: core
+        run: python -m pytest -q tests -ra --tb=short --junitxml=core-results.xml
+      - name: Summarize core test results
+        if: always() && (steps.core.outcome == 'success' || steps.core.outcome == 'failure')
+        shell: python {0}
+        run: |
+          import os
+          from pathlib import Path
+          from xml.etree import ElementTree as ET
+
+          result = Path("core-results.xml")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as summary:
+              print("### Core tests on Windows and Python 3.14", file=summary)
+              if not result.is_file():
+                  print("No test report was generated. Open the core test step for details.", file=summary)
+              else:
+                  suites = list(ET.parse(result).iter("testsuite"))
+                  def count(field):
+                      return sum(int(s.get(field, "0")) for s in suites)
+                  total = count("tests")
+                  failed, errors, skipped = count("failures"), count("errors"), count("skipped")
+                  passed = total - failed - errors - skipped
+                  print("| Total | Passed | Failed | Errors | Skipped |", file=summary)
+                  print("|---:|---:|---:|---:|---:|", file=summary)
+                  print(f"| {total} | {passed} | {failed} | {errors} | {skipped} |", file=summary)
+
   review-service:
     runs-on: ubuntu-latest
     timeout-minutes: 25
