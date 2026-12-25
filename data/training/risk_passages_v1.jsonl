@@ -1,0 +1,120 @@
+{"text": "We have requested more time to pay rent because operating receipts are insufficient.", "label": "liquidity", "split": "train", "id": "syn-001", "origin": "synthetic"}
+{"text": "The customs department has disputed the classification of imported goods.", "label": "legal", "split": "train", "id": "syn-002", "origin": "synthetic"}
+{"text": "We face a hearing before the licensing board over alleged breaches of our authorisation.", "label": "legal", "split": "test", "id": "syn-003", "origin": "synthetic"}
+{"text": "The court approved a final settlement and the company has fulfilled all its terms.", "label": "insufficient_evidence", "split": "validation", "id": "syn-004", "origin": "synthetic"}
+{"text": "Local officials have initiated proceedings to suspend the factory permit.", "label": "legal", "split": "test", "id": "syn-005", "origin": "synthetic"}
+{"text": "Sales were recognized before products were delivered, contrary to the stated policy.", "label": "reporting", "split": "train", "id": "syn-006", "origin": "synthetic"}
+{"text": "A former franchisee is pursuing compensation through a pending civil suit.", "label": "legal", "split": "test", "id": "syn-007", "origin": "synthetic"}
+{"text": "The company is responding to a show-cause notice from the industry watchdog.", "label": "legal", "split": "validation", "id": "syn-008", "origin": "synthetic"}
+{"text": "The company reviews its cash position every Friday.", "label": "insufficient_evidence", "split": "train", "id": "syn-009", "origin": "synthetic"}
+{"text": "Supplier contracts are reviewed annually by the purchasing team.", "label": "insufficient_evidence", "split": "train", "id": "syn-010", "origin": "synthetic"}
+{"text": "Customer advances were booked as completed sales even though performance obligations were outstanding.", "label": "reporting", "split": "test", "id": "syn-011", "origin": "synthetic"}
+{"text": "A class action seeks damages from the company over product disclosures.", "label": "legal", "split": "train", "id": "syn-012", "origin": "synthetic"}
+{"text": "A competitor is seeking an injunction over use of a trademark.", "label": "legal", "split": "validation", "id": "syn-013", "origin": "synthetic"}
+{"text": "The consolidation process counted an intercompany transfer as third-party income.", "label": "reporting", "split": "train", "id": "syn-014", "origin": "synthetic"}
+{"text": "An unexpected margin call left us unable to fund the next shipment.", "label": "liquidity", "split": "validation", "id": "syn-015", "origin": "synthetic"}
+{"text": "The group relies on a single cloud provider for all production workloads.", "label": "concentration", "split": "train", "id": "syn-016", "origin": "synthetic"}
+{"text": "The securities regulator has requested records in an ongoing enforcement inquiry.", "label": "legal", "split": "train", "id": "syn-017", "origin": "synthetic"}
+{"text": "The group has no outstanding borrowings at the reporting date.", "label": "insufficient_evidence", "split": "train", "id": "syn-018", "origin": "synthetic"}
+{"text": "Two customers together represent seventy percent of outstanding receivables.", "label": "concentration", "split": "train", "id": "syn-019", "origin": "synthetic"}
+{"text": "Any interruption at our sole packaging contractor would halt fulfilment.", "label": "concentration", "split": "test", "id": "syn-020", "origin": "synthetic"}
+{"text": "Failure to refinance the facility by September would prevent us from paying creditors.", "label": "liquidity", "split": "train", "id": "syn-021", "origin": "synthetic"}
+{"text": "Most of our consulting fees came from one government department.", "label": "concentration", "split": "train", "id": "syn-022", "origin": "synthetic"}
+{"text": "No customer contributed more than three percent of annual sales.", "label": "insufficient_evidence", "split": "train", "id": "syn-023", "origin": "synthetic"}
+{"text": "The company had no pending material litigation on the balance sheet date.", "label": "insufficient_evidence", "split": "train", "id": "syn-024", "origin": "synthetic"}
+{"text": "The subsidiary cannot transfer funds to headquarters, leaving a gap in debt service.", "label": "liquidity", "split": "train", "id": "syn-025", "origin": "synthetic"}
+{"text": "Management expects the revolving facility to expire before funds arrive to repay it.", "label": "liquidity", "split": "train", "id": "syn-026", "origin": "synthetic"}
+{"text": "The competition authority alleges that the group violated market conduct rules.", "label": "legal", "split": "train", "id": "syn-027", "origin": "synthetic"}
+{"text": "Our biggest wholesale partner alone contributes three quarters of turnover.", "label": "concentration", "split": "test", "id": "syn-028", "origin": "synthetic"}
+{"text": "The audit identified a significant overstatement of finished goods inventory.", "label": "reporting", "split": "train", "id": "syn-029", "origin": "synthetic"}
+{"text": "The environmental agency issued an order for alleged permit violations.", "label": "legal", "split": "train", "id": "syn-030", "origin": "synthetic"}
+{"text": "The group's monthly outflows will exhaust its remaining reserves before the next receipt.", "label": "liquidity", "split": "test", "id": "syn-031", "origin": "synthetic"}
+{"text": "A single foundry supplies every chip used in the device.", "label": "concentration", "split": "train", "id": "syn-032", "origin": "synthetic"}
+{"text": "Omissions in the asset register led to an understated book value for machinery.", "label": "reporting", "split": "validation", "id": "syn-033", "origin": "synthetic"}
+{"text": "The loss of our largest distributor would remove most of our access to the market.", "label": "concentration", "split": "train", "id": "syn-034", "origin": "synthetic"}
+{"text": "An exclusive arrangement leaves one intermediary in control of all our customer acquisitions.", "label": "concentration", "split": "validation", "id": "syn-035", "origin": "synthetic"}
+{"text": "Duplicate payroll entries inflated administrative expense in the annual report.", "label": "reporting", "split": "validation", "id": "syn-036", "origin": "synthetic"}
+{"text": "Nearly every seat sold on our platform is purchased by the same tour operator.", "label": "concentration", "split": "test", "id": "syn-037", "origin": "synthetic"}
+{"text": "The balance sheet excludes obligations that should have been recorded.", "label": "reporting", "split": "train", "id": "syn-038", "origin": "synthetic"}
+{"text": "We rely on two vendors for the entire supply of raw materials.", "label": "concentration", "split": "train", "id": "syn-039", "origin": "synthetic"}
+{"text": "The reported asset carrying value failed to reflect a required impairment.", "label": "reporting", "split": "train", "id": "syn-040", "origin": "synthetic"}
+{"text": "A single retailer purchases nearly all of our output.", "label": "concentration", "split": "train", "id": "syn-041", "origin": "synthetic"}
+{"text": "There is no alternative supplier for the active ingredient in our main product.", "label": "concentration", "split": "train", "id": "syn-042", "origin": "synthetic"}
+{"text": "The company received notice of a proposed fine for late regulatory filings.", "label": "legal", "split": "train", "id": "syn-043", "origin": "synthetic"}
+{"text": "We asked staff to defer wages as the overdraft limit had been reached.", "label": "liquidity", "split": "test", "id": "syn-044", "origin": "synthetic"}
+{"text": "One automotive group placed eight out of every ten orders.", "label": "concentration", "split": "validation", "id": "syn-045", "origin": "synthetic"}
+{"text": "Two related buyers account for the majority of shipments.", "label": "concentration", "split": "validation", "id": "syn-046", "origin": "synthetic"}
+{"text": "Strong sales notwithstanding, management cannot fund the purchase orders falling due this Friday.", "label": "liquidity", "split": "test", "id": "syn-047", "origin": "synthetic"}
+{"text": "The auditor issued a qualified opinion because it could not verify opening stock.", "label": "reporting", "split": "validation", "id": "syn-048", "origin": "synthetic"}
+{"text": "We added three alternative suppliers for each critical part.", "label": "insufficient_evidence", "split": "train", "id": "syn-049", "origin": "synthetic"}
+{"text": "The firm sells through a broad network of independent distributors.", "label": "insufficient_evidence", "split": "validation", "id": "syn-050", "origin": "synthetic"}
+{"text": "We restated revenue after finding that invoices were recorded twice.", "label": "reporting", "split": "train", "id": "syn-051", "origin": "synthetic"}
+{"text": "Customers are paying later than expected and we may be unable to meet near-term obligations.", "label": "liquidity", "split": "train", "id": "syn-052", "origin": "synthetic"}
+{"text": "Substantially all subscription income comes from one reseller.", "label": "concentration", "split": "train", "id": "syn-053", "origin": "synthetic"}
+{"text": "Authorities are examining allegations that our export practices breached sanctions.", "label": "legal", "split": "validation", "id": "syn-054", "origin": "synthetic"}
+{"text": "Collections stalled and trade creditors agreed to accept payment in instalments because we could not pay on time.", "label": "liquidity", "split": "validation", "id": "syn-055", "origin": "synthetic"}
+{"text": "Only one supplier is qualified to manufacture our critical component.", "label": "concentration", "split": "train", "id": "syn-056", "origin": "synthetic"}
+{"text": "All licences were renewed and no regulatory action remains open.", "label": "insufficient_evidence", "split": "test", "id": "syn-057", "origin": "synthetic"}
+{"text": "Incorrect exchange rates distorted the group's reported overseas income.", "label": "reporting", "split": "validation", "id": "syn-058", "origin": "synthetic"}
+{"text": "We have insufficient funds to redeem the notes due next week.", "label": "liquidity", "split": "train", "id": "syn-059", "origin": "synthetic"}
+{"text": "The lawsuit was dismissed with no payment due and no pending appeal.", "label": "insufficient_evidence", "split": "train", "id": "syn-060", "origin": "synthetic"}
+{"text": "The tax authority has challenged our deduction and we are appealing the assessment.", "label": "legal", "split": "train", "id": "syn-061", "origin": "synthetic"}
+{"text": "A former employee filed a lawsuit alleging wrongful termination.", "label": "legal", "split": "train", "id": "syn-062", "origin": "synthetic"}
+{"text": "We issued revised accounts after discovering that the reported profit figure was incorrect.", "label": "reporting", "split": "train", "id": "syn-063", "origin": "synthetic"}
+{"text": "The published earnings per share calculation used the wrong number of shares.", "label": "reporting", "split": "test", "id": "syn-064", "origin": "synthetic"}
+{"text": "Our cash flow statement incorrectly classified borrowing proceeds as operating inflows.", "label": "reporting", "split": "train", "id": "syn-065", "origin": "synthetic"}
+{"text": "The bank froze new advances, forcing delays in vendor settlements.", "label": "liquidity", "split": "train", "id": "syn-066", "origin": "synthetic"}
+{"text": "The regulator has opened an investigation into our pricing practices.", "label": "legal", "split": "train", "id": "syn-067", "origin": "synthetic"}
+{"text": "Our treasury forecast shows a deficit when the bond reaches maturity.", "label": "liquidity", "split": "validation", "id": "syn-068", "origin": "synthetic"}
+{"text": "A sole logistics provider handles every cross-border delivery and has no approved replacement.", "label": "concentration", "split": "train", "id": "syn-069", "origin": "synthetic"}
+{"text": "Unrestricted cash will cover only part of the next instalment on the loan.", "label": "liquidity", "split": "train", "id": "syn-070", "origin": "synthetic"}
+{"text": "An error in the tax provision caused a material misstatement in last year's financial statements.", "label": "reporting", "split": "train", "id": "syn-071", "origin": "synthetic"}
+{"text": "Our ledger still carries disposed equipment, inflating the fixed asset balance.", "label": "reporting", "split": "test", "id": "syn-072", "origin": "synthetic"}
+{"text": "Management found that one employee could post and approve material closing adjustments without oversight.", "label": "reporting", "split": "test", "id": "syn-073", "origin": "synthetic"}
+{"text": "Without an equity injection we expect a cash shortfall within two months.", "label": "liquidity", "split": "train", "id": "syn-074", "origin": "synthetic"}
+{"text": "One client accounts for more than half of annual sales.", "label": "concentration", "split": "train", "id": "syn-075", "origin": "synthetic"}
+{"text": "No material weakness in financial reporting was identified.", "label": "insufficient_evidence", "split": "train", "id": "syn-076", "origin": "synthetic"}
+{"text": "The finance team reconciles the ledger to bank statements each month.", "label": "insufficient_evidence", "split": "train", "id": "syn-077", "origin": "synthetic"}
+{"text": "The company reported lower sales without discussing its ability to meet payment obligations.", "label": "insufficient_evidence", "split": "test", "id": "syn-078", "origin": "synthetic"}
+{"text": "The audit committee met four times during the reporting year.", "label": "insufficient_evidence", "split": "train", "id": "syn-079", "origin": "synthetic"}
+{"text": "On the scheduled redemption date the issuer could satisfy only half of the amount due.", "label": "liquidity", "split": "test", "id": "syn-080", "origin": "synthetic"}
+{"text": "A court injunction restricts sales of the affected product during the dispute.", "label": "legal", "split": "train", "id": "syn-081", "origin": "synthetic"}
+{"text": "The finance team booked a December shipment in November, moving income across reporting periods.", "label": "reporting", "split": "test", "id": "syn-082", "origin": "synthetic"}
+{"text": "We report all amounts in local currency unless otherwise stated.", "label": "insufficient_evidence", "split": "train", "id": "syn-083", "origin": "synthetic"}
+{"text": "Funds in escrow cannot be released in time to meet the tax instalment.", "label": "liquidity", "split": "test", "id": "syn-084", "origin": "synthetic"}
+{"text": "Several suppliers suspended deliveries after we missed scheduled payments because cash was unavailable.", "label": "liquidity", "split": "train", "id": "syn-085", "origin": "synthetic"}
+{"text": "The notes describe how management measures liquidity risk.", "label": "insufficient_evidence", "split": "test", "id": "syn-086", "origin": "synthetic"}
+{"text": "Cash reserves exceed all obligations coming due this quarter.", "label": "insufficient_evidence", "split": "train", "id": "syn-087", "origin": "synthetic"}
+{"text": "Our three largest clients account for over two thirds of bookings.", "label": "concentration", "split": "train", "id": "syn-088", "origin": "synthetic"}
+{"text": "The annual report describes the accounting policy for depreciation.", "label": "insufficient_evidence", "split": "validation", "id": "syn-089", "origin": "synthetic"}
+{"text": "We depend on one hospital network for nearly all service fees.", "label": "concentration", "split": "train", "id": "syn-090", "origin": "synthetic"}
+{"text": "Maintenance and consulting services are provided under written contracts.", "label": "insufficient_evidence", "split": "train", "id": "syn-091", "origin": "synthetic"}
+{"text": "The tribunal has yet to rule on the disputed levy.", "label": "legal", "split": "validation", "id": "syn-092", "origin": "synthetic"}
+{"text": "We are defending litigation related to alleged misuse of customer data.", "label": "legal", "split": "train", "id": "syn-093", "origin": "synthetic"}
+{"text": "The privacy commissioner served a formal complaint concerning the handling of personal records.", "label": "legal", "split": "test", "id": "syn-094", "origin": "synthetic"}
+{"text": "A material weakness in financial reporting controls left journal entries without independent review.", "label": "reporting", "split": "train", "id": "syn-095", "origin": "synthetic"}
+{"text": "We cannot switch manufacturers because just one producer holds the necessary certification.", "label": "concentration", "split": "test", "id": "syn-096", "origin": "synthetic"}
+{"text": "Our policy is to recognise revenue when control passes to the customer.", "label": "insufficient_evidence", "split": "train", "id": "syn-097", "origin": "synthetic"}
+{"text": "Our operating licence is subject to a pending revocation proceeding.", "label": "legal", "split": "train", "id": "syn-098", "origin": "synthetic"}
+{"text": "The factory has no second source for its specialised tooling.", "label": "concentration", "split": "validation", "id": "syn-099", "origin": "synthetic"}
+{"text": "The auditor could not obtain sufficient evidence supporting the recorded receivable balance.", "label": "reporting", "split": "train", "id": "syn-100", "origin": "synthetic"}
+{"text": "A coding error caused the company to omit accrued expenses from its statements.", "label": "reporting", "split": "train", "id": "syn-101", "origin": "synthetic"}
+{"text": "The regulator confirmed that its review was closed without further action.", "label": "insufficient_evidence", "split": "train", "id": "syn-102", "origin": "synthetic"}
+{"text": "The external audit found no significant errors in the published figures.", "label": "insufficient_evidence", "split": "test", "id": "syn-103", "origin": "synthetic"}
+{"text": "A covenant breach allowed our lender to withdraw the only available credit line.", "label": "liquidity", "split": "train", "id": "syn-104", "origin": "synthetic"}
+{"text": "Four buyers generate the bulk of our export receipts.", "label": "concentration", "split": "train", "id": "syn-105", "origin": "synthetic"}
+{"text": "A patent infringement claim against the subsidiary is pending in court.", "label": "legal", "split": "train", "id": "syn-106", "origin": "synthetic"}
+{"text": "A sharp rise in collateral requirements exhausted the treasury buffer.", "label": "liquidity", "split": "train", "id": "syn-107", "origin": "synthetic"}
+{"text": "The same customer owes almost the entire receivables book.", "label": "concentration", "split": "test", "id": "syn-108", "origin": "synthetic"}
+{"text": "Financing was renewed in full before the original facility expired.", "label": "insufficient_evidence", "split": "validation", "id": "syn-109", "origin": "synthetic"}
+{"text": "Our appeal against the administrative penalty remains unresolved.", "label": "legal", "split": "train", "id": "syn-110", "origin": "synthetic"}
+{"text": "The board expects material uncertainty over our ability to continue operations because short-term funding is unavailable.", "label": "liquidity", "split": "train", "id": "syn-111", "origin": "synthetic"}
+{"text": "No single vendor provides more than a small fraction of our purchases.", "label": "insufficient_evidence", "split": "test", "id": "syn-112", "origin": "synthetic"}
+{"text": "The bank declined our renewal request and the business has no alternative source of working capital.", "label": "liquidity", "split": "validation", "id": "syn-113", "origin": "synthetic"}
+{"text": "Depreciation was calculated using incorrect useful lives and the prior accounts require correction.", "label": "reporting", "split": "train", "id": "syn-114", "origin": "synthetic"}
+{"text": "Our internal review found unsupported adjustments to reported earnings.", "label": "reporting", "split": "train", "id": "syn-115", "origin": "synthetic"}
+{"text": "Management identified a control deficiency in the preparation of consolidated accounts.", "label": "reporting", "split": "train", "id": "syn-116", "origin": "synthetic"}
+{"text": "The group contests a demand for additional duty on overseas shipments.", "label": "legal", "split": "test", "id": "syn-117", "origin": "synthetic"}
+{"text": "Payroll has been delayed while the company arranges bridge financing.", "label": "liquidity", "split": "train", "id": "syn-118", "origin": "synthetic"}
+{"text": "Available resources fall short of the amount required to settle next month's bills.", "label": "liquidity", "split": "train", "id": "syn-119", "origin": "synthetic"}
+{"text": "An unresolved arbitration claim could result in a payment to our former partner.", "label": "legal", "split": "train", "id": "syn-120", "origin": "synthetic"}

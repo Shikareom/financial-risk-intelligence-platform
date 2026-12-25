@@ -1,0 +1,21 @@
+groups:
+  - name: financial-risk
+    rules:
+      - alert: RiskServiceDown
+        expr: up{job="risk-api"} == 0
+        for: 1m
+        annotations:
+          summary: API unreachable for one minute
+      - alert: RiskServerFailures
+        expr: increase(financial_errors_5xx[5m]) > 2
+        annotations:
+          summary: Check API and database readiness
+      - alert: RiskToolFailures
+        expr: increase(financial_tool_failures[5m]) > 3
+        annotations:
+          summary: Inspect project environment and model availability
+      - alert: RiskLatency
+        expr: financial_p95_ms > 2000
+        for: 5m
+        annotations:
+          summary: Review slow requests including model inference

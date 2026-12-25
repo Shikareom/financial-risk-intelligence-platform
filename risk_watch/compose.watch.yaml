@@ -1,0 +1,18 @@
+# Apply AFTER risk_suite/compose.yaml and risk_suite/compose.local.yaml.
+# Bind paths are relative to risk_suite, the first Compose file's directory.
+services:
+  ai-metrics:
+    profiles: [monitoring]
+    image: python:3.12-slim
+    command: ["python", "-B", "/monitor/exporter.py"]
+    restart: unless-stopped
+    read_only: true
+    cap_drop: ["ALL"]
+    security_opt: ["no-new-privileges:true"]
+    volumes:
+      - ../risk_watch/exporter.py:/monitor/exporter.py:ro
+      - ../outputs/risk_watch:/metrics-data:ro
+  prometheus:
+    volumes:
+      - ../risk_watch/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../risk_watch/live-alerts.yml:/etc/prometheus/live-alerts.yml:ro

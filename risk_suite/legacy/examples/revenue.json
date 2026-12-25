@@ -1,0 +1,37 @@
+{
+  "market": "india",
+  "question": "What are the major revenue sources?",
+  "evidence": [
+    {
+      "market": "india",
+      "company": "Infosys Limited",
+      "id": "india-0166",
+      "year": 2024,
+      "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf",
+      "location": "PDF page 37",
+      "text": "The Group derives revenues primarily from IT services comprising software development and related services, cloud and infrastructure services, maintenance, consulting and package implementation, licensing of software products and platforms across the Group’s core and digital offerings (together called as “software related services”) and business process management services."
+    },
+    {
+      "market": "india",
+      "company": "Infosys Limited",
+      "id": "india-0177",
+      "year": 2024,
+      "source_url": "https://www.infosys.com/investors/reports-filings/quarterly-results/2023-2024/q4/documents/consolidated/consol-fy24-annual-finstatement.pdf",
+      "location": "PDF page 38",
+      "text": "Revenue from operations for the year ended March 31, 2024 and March 31, 2023 is as follows: (In ₹ crore) Year ended March 31, Particulars 2024 2023 Revenue from software services 145,285 137,575 Revenue from products and platforms 8,385 9,192 Total revenue from operations 153,670 146,767"
+    }
+  ],
+  "answer": {
+    "status": "generated_unverified",
+    "result": {
+      "status": "answered",
+      "claims": [
+        {
+          "text": "The Group derives revenue from operations primarily through software services as well as products and platforms.",
+          "chunk_id": "india-0177",
+          "quote": "Revenue from software services 145,285 137,575 Revenue from products and platforms 8,385 9,192 Total revenue from operations 153,670 146,767"
+        }
+      ]
+    }
+  }
+}

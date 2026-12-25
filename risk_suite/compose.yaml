@@ -1,0 +1,49 @@
+name: financial-risk
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: analyst
+      POSTGRES_USER: analyst
+      POSTGRES_PASSWORD: ${RISK_DB_PASSWORD:?Set RISK_DB_PASSWORD before starting}
+    volumes:
+      - analyst_data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:55432:5432"
+    healthcheck:
+      test: ["CMD-SHELL","pg_isready -U analyst -d analyst"]
+      interval: 5s
+      retries: 20
+      timeout: 4s
+  api:
+    build: .
+    image: ${RISK_IMAGE:-financial-risk-api:local}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      RISK_DATABASE_URL: postgresql://analyst:${RISK_DB_PASSWORD:?Password required}@db:5432/analyst
+    volumes:
+      - ../outputs:/opt/risk/outputs:ro
+    ports:
+      - "127.0.0.1:8787:8787"
+    read_only: true
+    tmpfs: [/tmp]
+    security_opt: [no-new-privileges:true]
+  prometheus:
+    profiles: [monitoring]
+    image: prom/prometheus:v3.5.0
+    depends_on:
+      api:
+        condition: service_healthy
+    volumes:
+      - ./deploy/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ./deploy/alerts.yml:/etc/prometheus/alerts.yml:ro
+      - measurements:/prometheus
+    ports:
+      - "127.0.0.1:9090:9090"
+volumes:
+  analyst_data:
+  measurements:

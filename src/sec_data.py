@@ -1,4 +1,5 @@
 import json
+import math
 from pathlib import Path
 
 ACCESSION = "0000320193-24-000123"
@@ -52,6 +53,28 @@ def extract_fact(facts, tag, end, start=None):
     return values.pop()
 
 
+def _apple_short_term_fallback(facts, end):
+    """Use Apple's commercial paper only when the primary balance is absent."""
+    # extract_fact also returns None for conflicting or malformed facts.
+    # Keep those cases unresolved instead of hiding them with another tag.
+    primary_tag = BALANCE_TAGS["short_term_borrowings"]
+    records = facts.get(primary_tag, {}).get("units", {}).get("USD", [])
+    if any(
+        row.get("form") == "10-K"
+        and row.get("accn") == ACCESSION
+        and row.get("end") == end
+        and row.get("start") is None
+        for row in records
+    ):
+        return None
+
+    # This module is scoped to Apple's 2024 10-K and its comparative period.
+    paper = extract_fact(facts, "CommercialPaper", end)
+    if paper is None or paper < 0 or not math.isfinite(paper):
+        return None
+    return paper
+
+
 def extract_financials(company_facts, year):
 
     facts = company_facts["facts"]["us-gaap"]
@@ -67,6 +90,11 @@ def extract_financials(company_facts, year):
     for field, tag in BALANCE_TAGS.items():
         financials[field] = extract_fact(
             facts, tag, end
+        )
+
+    if financials["short_term_borrowings"] is None:
+        financials["short_term_borrowings"] = _apple_short_term_fallback(
+            facts, end
         )
 
     term_debt = financials["term_debt"]

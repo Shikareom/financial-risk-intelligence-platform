@@ -1,0 +1,82 @@
+{
+  "market": "india",
+  "company": "Infosys Limited",
+  "source_reference": "FY2024 Ind AS",
+  "currency": "INR",
+  "unit": "base currency units",
+  "source": "Infosys Consolidated Financial Statements",
+  "financials": {
+    "2023": {
+      "revenue": 1467670000000,
+      "net_profit": 241080000000,
+      "total_assets": 1258160000000,
+      "current_assets": 708810000000,
+      "current_liabilities": 391860000000,
+      "operating_cash_flow": 224670000000,
+      "total_debt": null
+    },
+    "2024": {
+      "revenue": 1536700000000,
+      "net_profit": 262480000000,
+      "total_assets": 1378140000000,
+      "current_assets": 894320000000,
+      "current_liabilities": 387940000000,
+      "operating_cash_flow": 252100000000,
+      "total_debt": 0
+    }
+  },
+  "metrics": {
+    "Revenue Growth (%)": {
+      "status": "analyzed",
+      "value": 4.7,
+      "reason": null
+    },
+    "Net Profit Margin (%)": {
+      "status": "analyzed",
+      "value": 17.08,
+      "reason": null
+    },
+    "Debt-to-Assets Ratio (%)": {
+      "status": "analyzed",
+      "value": 0.0,
+      "reason": null
+    },
+    "Current Ratio (x)": {
+      "status": "analyzed",
+      "value": 2.31,
+      "reason": null
+    },
+    "Operating Cash Flow Growth (%)": {
+      "status": "analyzed",
+      "value": 12.21,
+      "reason": null
+    }
+  },
+  "risk_findings": {
+    "Revenue Growth (%)": {
+      "status": "not_flagged",
+      "value": 4.7,
+      "rule": "Negative revenue growth"
+    },
+    "Net Profit Margin (%)": {
+      "status": "not_flagged",
+      "value": 17.08,
+      "rule": "Non-positive or declining profit margin"
+    },
+    "Debt-to-Assets Ratio (%)": {
+      "status": "not_flagged",
+      "value": 0.0,
+      "rule": "Debt-to-assets ratio at or above 50%"
+    },
+    "Current Ratio (x)": {
+      "status": "not_flagged",
+      "value": 2.31,
+      "rule": "Current ratio below 1"
+    },
+    "Operating Cash Flow Growth (%)": {
+      "status": "not_flagged",
+      "value": 12.21,
+      "rule": "Declining operating cash flow"
+    }
+  }
+}

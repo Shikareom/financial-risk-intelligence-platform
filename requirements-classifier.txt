@@ -1,0 +1,4 @@
+# Optional local inference. See M7B.md for the isolated CPU environment.
+transformers==4.57.6
+peft==0.18.0
+accelerate==1.12.0

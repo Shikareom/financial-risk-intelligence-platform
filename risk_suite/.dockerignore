@@ -1,0 +1,12 @@
+**
+!*.py
+!requirements.txt
+!fixtures.jsonl
+!ui/
+!ui/dashboard.html
+!legacy/
+!legacy/*.py
+!legacy/examples/
+!legacy/examples/*.json
+**/__pycache__/
+**/.env*

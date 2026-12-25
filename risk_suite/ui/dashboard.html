@@ -1,0 +1,120 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Financial Risk Intelligence Platform</title>
+<style>
+*{box-sizing:border-box}body{--ink:#163337;--teal:#007863;--line:#dce4e3;margin:0;background:#f4f7f6;color:var(--ink);font:15px/1.5 'Segoe UI',Arial,sans-serif}button,select,textarea{font:inherit;color:inherit}button,select{cursor:pointer}button,select,textarea{border-radius:7px;border:1px solid #cad6d5;padding:9px 14px;background:white;font-weight:550;font-size:14px}button:hover,select:hover{border-color:#007863}button:disabled{opacity:.5}button.primary{background:var(--teal);color:white;border:1px solid var(--teal)}header{background:#102f33;color:white}header>div,main,footer{width:min(92%,1180px);margin:auto}header>div,.flex,.between{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.between{justify-content:space-between}header>div{min-height:72px;justify-content:space-between;font-size:17px;letter-spacing:-.3px}header small{color:#b7dad2;letter-spacing:.4px;font-size:13px}header small:before{content:"";display:inline-block;width:8px;height:8px;background:#50deaf;border-radius:100%;margin-right:8px}main{padding:32px 0 20px}h1,h2,h3,p{margin:0}h1{font-size:36px;letter-spacing:-1.35px;font-weight:650;line-height:1.25}h2{font-size:19px;letter-spacing:-.45px}h3{font-size:16px}small,.muted{font-size:13px;color:#566e71}.kicker{font-size:11px;font-weight:700;color:#416763;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:6px}.tag{display:inline-block;padding:4px 9px;font-size:12px;font-weight:600;border-radius:5px;background:#e5edee;color:#375257}.clear,.reviewed{color:#09634f;background:#dbf3e8}.review,.blocked{background:#ffebd5;color:#934409}.unknown{background:#eaeef2;color:#465566}.panel,.tile{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 2px 3px #12302c04;min-width:0}.panel{padding:22px 24px}.tiles{display:grid;grid-template-columns:repeat(5,1fr);gap:13px;margin:20px 0}.tile{padding:17px 18px;display:flex;flex-direction:column;align-items:start;justify-content:space-between;gap:9px}.tile strong{font-size:30px;font-weight:620;letter-spacing:-1px;font-variant-numeric:tabular-nums}.tile small{font-weight:600}.columns{display:grid;grid-template-columns:1.32fr 1fr;gap:18px;margin:18px 0}.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}.nav{display:flex;gap:25px;border-bottom:1px solid #cddcda;margin:22px 0 20px}.nav button{background:none;padding:11px 1px;border:none;border-bottom:3px solid transparent;color:#546e71;border-radius:0}.nav .on{color:var(--teal);border-color:var(--teal)}.box{margin:14px 0 0;padding:15px 0 0;border-top:1px solid var(--line)}.box p{margin:6px 0}.bars{margin-top:18px}.track{width:100%;height:9px;margin-top:6px;background:#f2f6f6;border-radius:2px}.bar{height:100%;border-radius:2px}.bars .between{font-size:14px;font-variant-numeric:tabular-nums}.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}.prior{background:#a6c8c3}.now{background:#078370}.quote{border-left:3px solid #118978;background:#eff8f4;padding:13px 16px;margin:12px 0;overflow-wrap:anywhere;font:16px/1.55 Georgia,serif}.stack{display:grid;gap:14px}.cta{color:#086a59;border-color:#b6dcd2;background:#f5fcf9}p{overflow-wrap:anywhere}details{padding:14px 0;border-top:1px solid var(--line)}summary{cursor:pointer;font-weight:600}details p{white-space:pre-wrap;margin:12px 0}a{color:#00715f}textarea{width:100%;font-weight:400;resize:vertical}footer{padding:4px 0 28px}label{display:block;font-size:13px;font-weight:600;margin-bottom:6px}.error{color:#99351e}.attention{background:#fff9ec;border:1px solid #f2ddb5;padding:17px;border-radius:8px}.tight{gap:8px}.mini{font-size:12px;color:#537070}.note{white-space:pre-wrap}select{max-width:100%}
+@media(max-width:920px){.tiles{grid-template-columns:repeat(3,1fr)}.columns,.cols{grid-template-columns:1fr}h1{font-size:31px}}@media(max-width:600px){header>div{padding:15px 0;font-size:14px}header b{max-width:235px}header small{display:none}.tiles{grid-template-columns:repeat(2,1fr);gap:10px}.tile,.panel{padding:16px}.tile strong{font-size:26px}.nav{gap:14px}.nav button{font-size:13px}.flex{gap:9px}.bars .between{gap:3px}.bars .between span{font-size:12px}.buttons{display:grid;grid-template-columns:1fr auto;width:100%}main{padding-top:23px}}
+.nav{flex-wrap:wrap;row-gap:0}.panel,.cols>*{min-width:0}pre{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;font-size:13px;background:#f4f8f7;border-radius:10px;padding:16px}#toolform select{display:block;width:100%;margin-top:8px}#feedback{color:#82510a}#toolform{margin-bottom:24px}button:disabled{opacity:.6;cursor:default}[hidden]{display:none!important}.stack{overflow-wrap:anywhere}#job details{margin-bottom:20px}</style></head><body><header><div><div class="flex"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 7L20 2L36 7V19Q34 31 20 38Q6 31 4 19Z" stroke="#65e1b5" fill="none" stroke-width="2.5"/><path d="M12 25V17M20 28V12M28 23V9" stroke="#65e1b5" stroke-width="4"/></svg><b>Financial Risk Intelligence Platform</b></div><small>Local workspace</small></div></header>
+<main><div class="between"><div id="heading"></div><div class="flex buttons"><select aria-label="Select report" id="pick"></select><button id="export" class="primary">Export JSON ↓</button></div></div>
+<nav class="nav"><button id="overview">Overview</button><button id="evidence">Evidence review</button><button id="history">Review log</button><button id="tools">Project tools</button><button id="quality">Evaluation</button><button id="operations">Operations</button></nav>
+<div id="body" aria-live="polite">Opening report…</div></main><footer class="muted between"><span>FY2024 · {{BACKEND}} · Analyst review required</span><span id="time"></span></footer>
+<script>
+const el=id=>document.getElementById(id), esc=v=>String(v??'').replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]));
+let data,tab='overview',run=0;
+const badge=(t,c='')=>'<span class="tag '+c+'">'+esc(t)+'</span>',sign={clear:'Not flagged',review:'Review',unknown:'Incomplete'};
+const title={review:'Needs human review',abstained:'Insufficient evidence',blocked:'Review blocked',unavailable:'Answer unavailable',no_document:'No document'};
+const choices={supported:'Supported by evidence',needs_work:'Needs correction',uncertain:'Uncertain'};
+function openTab(k){tab=k;render()}
+function bars(s){
+let indian=s.currency==='INR'&&s.unit==='base currency units',div=indian?1e7:1;
+let money=n=>n===null?'—':(indian?'₹':'')+(n/div).toLocaleString(indian?'en-IN':'en-US',{maximumFractionDigits:2});
+return s.trend.map(row=>{let [a,b]=row.values,scale=Math.max(Math.abs(a||0),Math.abs(b||0),1);return '<div class="bars"><div class="between"><b>'+esc(row.label)+'</b><span>'+money(a)+' &nbsp;→&nbsp; <b>'+money(b)+'</b></span></div>'+row.values.map((v,i)=>'<div class="track"><div class="bar '+(i?'now':'prior')+'" style="width:'+(v===null||v<0?0:100*v/scale)+'%"></div></div>').join('')+'</div>'}).join('')+'<p class="mini" style="margin-top:16px">'+esc(indian?'₹ crore':s.currency+' · '+s.unit)+' · Each pair uses its own scale. Bars show positive values.</p>'}
+function intro(e){return '<div class="stack"><div class="between"><h2>Document evidence</h2>'+badge(title[e.status],e.status)+'</div><h3>'+esc(e.question||'Document review unavailable')+'</h3><p>'+esc(e.reason)+'</p>'+(e.total?'<p class="muted">'+e.hits+' of '+e.total+' quotes matched · '+e.passages.length+' passages</p>':'')+'</div>'}
+function render(){
+if(!data)return;let s=data.summary,e=data.evidence;
+for(const k of ['overview','evidence','history','tools','quality','operations'])el(k).className=tab===k?'on':'';
+el('heading').innerHTML='<div class="kicker">'+esc(data.example?'Worked example':'My saved report')+' &nbsp; / &nbsp; '+esc(s.ref)+'</div><h1>'+esc(s.company)+'</h1>';
+el('time').textContent='Report read · '+data.read_ms+' ms';
+const seq=++viewVersion;
+el('export').disabled=el('pick').disabled=['tools','quality','operations'].includes(tab);
+if(el('pick').disabled){show(tab,seq);return}
+if(tab==='overview'){
+let tiles=s.metrics.map((m,i)=>'<article class="tile"><small>'+esc(['Revenue growth','Net profit margin','Debt to assets','Current ratio','Operating cash flow growth'][i])+'</small><strong>'+(m.value===null?'—':m.value.toFixed(2)+(i===3?'×':'%'))+'</strong>'+badge(sign[m.status],m.status)+'</article>').join('');
+el('body').innerHTML='<div class="tiles">'+tiles+'</div><div class="columns"><section class="panel"><div class="between"><h2>Yearly comparison</h2><span class="muted"><i class="key prior"></i>FY2023 &nbsp; <i class="key now"></i>FY2024</span></div>'+bars(s)+'</section><section class="panel">'+intro(e)+(e.claims.length?'<div class="box"><div class="kicker">Saved claim</div><p>'+esc(e.claims[0].text)+'</p></div>':'')+'<button class="cta" style="margin-top:16px" id="go">Inspect evidence →</button></section></div><section class="panel"><div class="between"><h2>Screening rules</h2><span class="muted">A clear screen cannot establish financial safety.</span></div>'+s.metrics.map(m=>'<div class="between box"><span>'+esc(m.rule)+'</span>'+badge(sign[m.status],m.status)+'</div>').join('')+'</section>';
+el('body').insertAdjacentHTML('beforeend','<p class="muted">Anomaly model · '+esc(data.anomaly_status)+'</p>');el('go').onclick=()=>openTab('evidence');
+}else if(tab==='evidence'){
+let cards=e.claims.map((c,i)=>'<article class="box"><div class="between"><h3>Claim '+(i+1)+'</h3>'+badge(c.check,c.check==='Exact match'?'clear':'blocked')+'</div><p>'+esc(c.text)+'</p><div class="quote">'+esc(c.quote)+'</div><small>Passage '+esc(c.id)+'</small></article>').join('');
+let passages=e.passages.map(p=>'<details><summary>'+esc(p.id)+' · '+esc(p.location)+'</summary><p>'+esc(p.text)+'</p><a href="'+esc(p.source_url)+'" target="_blank" rel="noreferrer">Open source ↗</a></details>').join('');
+let form='<form id="form" class="panel stack"><h2>Record your judgment</h2><p class="muted">An exact quote can still be misinterpreted. Review all claims against the cited passages.</p><div><label for="verdict">Decision</label><select id="verdict" required><option value="">Choose a decision</option>'+Object.entries(choices).map(([v,l])=>'<option value="'+v+'">'+l+'</option>').join('')+'</select></div><div><label for="note">Evidence and reasoning</label><textarea required id="note" rows="4" maxlength="1500" placeholder="Which words support or contradict the claim?"></textarea></div><button class="primary">Save review</button><p class="error" id="message"></p></form>';
+el('body').innerHTML='<div class="cols"><section class="panel">'+intro(e)+cards+'</section><div class="stack">'+(passages?'<section class="panel"><h2 style="margin-bottom:15px">Source passages</h2>'+passages+'</section>':'')+(e.status==='review'?form:'<div class="attention">No approval is available for this result. Review the source or obtain a report for the correct period.</div>')+'</div></div>';
+if(el('form'))el('form').onsubmit=submit;
+}else{
+el('body').innerHTML='<section class="panel"><h2>Review log</h2><p class="muted">Up to 20 decisions for this version of the report. Saved in {{BACKEND}}.</p>'+(data.history.map(r=>'<div class="box"><div class="between"><b>'+esc(choices[r.decision])+'</b><small>'+esc(new Date(r.saved).toLocaleString())+'</small></div><p class="note">'+esc(r.note)+'</p></div>').join('')||'<p class="box">No reviews yet. Open Evidence review to inspect a cited claim.</p>')+'</section>'}
+}
+async function submit(event){event.preventDefault();const d=data,btn=event.target.querySelector('button');btn.disabled=true;
+try{const res=await fetch('/api/reports/'+d.key+'/reviews',{method:'POST',headers:{'Content-Type':'application/json','X-Review':'local'},body:JSON.stringify({revision:d.revision,decision:el('verdict').value,note:el('note').value})});const reply=await res.json();if(!res.ok)throw Error(reply.detail||'Review failed');if(d===data){data.history=reply;openTab('history')}}catch(err){if(el('message'))el('message').textContent=err.message;btn.disabled=false}}
+async function load(){let n=++run;data=null;el('heading').textContent='Loading…';el('body').textContent='';el('time').textContent='';el('export').disabled=true;
+try{let r=await fetch('/api/reports/'+el('pick').value),v=await r.json();if(n!==run)return;if(!r.ok)throw Error(v.detail);data=v;el('export').disabled=false;render()}catch(e){if(n===run){el('heading').textContent='Report unavailable';el('body').textContent=e.message}}}
+el('pick').onchange=load;for(let k of ['overview','evidence','history','tools','quality','operations'])el(k).onclick=()=>openTab(k);
+el('export').onclick=()=>{if(!data)return;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));a.download=data.key+'-review.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+fetch('/api/reports').then(r=>r.json()).then(items=>{for(let i of items)el('pick').add(new Option(i.label,i.key));return load()}).catch(()=>el('body').textContent='Start the app with the launcher and open the local URL.');
+const labels={screen:'Screen all five metrics',current_ratio:'Current ratio',revenue_growth:'Revenue growth',profit_margin:'Profit margin',debt_ratio:'Debt to assets',cash_flow_growth:'Operating cash flow growth',disclosures:'Inspect saved disclosures',retrieve:'Search the local filings',answer:'Ask Gemini with evidence',planner:'Let Gemini choose a tool',check_export:'Inspect LoRA export',check_cpu:'Replay on CPU',classify:'Classify saved disclosures'};
+const pretty=x=>'<pre>'+esc(JSON.stringify(x,null,2))+'</pre>';
+const options=d=>Object.entries(d).map(([k,v])=>'<option value="'+esc(k)+'">'+esc(v)+'</option>').join('');
+async function api(url,body){
+ const r=await fetch('/api/'+url,body?{method:'POST',headers:{'Content-Type':'application/json','X-Review':'local'},body:JSON.stringify(body)}:{});
+ const x=await r.json(); if(!r.ok)throw Error(typeof x.detail==='string'?x.detail:'Check the input fields.'); return x
+}
+function saveJson(x){
+ const a=document.createElement('a');a.download='review-'+x.id+'.json';
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(x,null,2)],{type:'application/json'}));
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500)
+}
+let viewVersion=0;
+function drawJob(j){
+ const url='jobs/'+j.market+'/'+j.id+'/reviews';
+ const result=j.result;
+ const box=el('job');
+ box.innerHTML='<div class="between"><h2>'+esc(labels[j.action])+'</h2><button id="download">Download run</button></div><p>'+esc(j.market.toUpperCase())+' · '+esc(result.status)+' · '+esc(new Date(j.saved).toLocaleString())+'</p>'+
+ (result.value!=null?'<h1>'+esc(result.value)+'</h1>':'')+
+ (result.trace?'<p class="muted">'+esc(result.trace.join(' → '))+'</p>':'')+
+ (result.status==='blocked'?'<p class="attention">Citation check failed. Do not use this answer.</p>':'')+
+ '<details open><summary>Result and evidence</summary>'+pretty(result)+'</details>';
+ box.querySelector('#download').onclick=()=>saveJson(j);
+ if(result.status!=='needs_human_review')return;
+ box.insertAdjacentHTML('beforeend','<form class="stack"><h3>Review this run</h3><select required aria-label="Decision"><option value="">Choose a decision</option>'+options(choices)+'</select><textarea maxlength="1500" required aria-label="Reasoning" placeholder="Explain your decision"></textarea><button class="primary">Save decision</button><small></small></form><div id="decisions"></div>');
+ const form=box.querySelector('form'),target=box.querySelector('#decisions');
+ async function refresh(){target.innerHTML=(await api(url)).map(r=>'<p>'+esc(choices[r.decision])+' · '+esc(r.note)+'</p>').join('')}
+ refresh().catch(e=>target.textContent=e.message);
+ form.onsubmit=async ev=>{ev.preventDefault();try{await api(url,{decision:form.querySelector('select').value,note:form.querySelector('textarea').value});form.reset();await refresh()}catch(e){form.querySelector('small').textContent=e.message}}
+}
+function cards(pairs){
+ return '<div class="tiles">'+pairs.map(([s,n])=>'<article class="tile"><small>'+esc(s)+'</small><strong>'+esc(n??'—')+'</strong></article>').join('')+'</div>'
+}
+async function show(section,seq){
+ const area=el('body');area.textContent='Loading…';
+ try{
+ const m=await api(section==='quality'?'evaluation':'operations');
+ if(seq!==viewVersion)return;
+ if(section==='quality'){
+ const r=m.rag;area.innerHTML=cards([['Guards passed',m.guard_passes+'/'+m.guard_count],['Worked examples',r.cases],['Recall @ 5',r.recall_at_5],['MRR @ 5',r.mrr_at_5],['Quote match rate',r.citation_match_rate]])+
+ '<section class="panel"><h2>Evaluation lab</h2><p>These two examples demonstrate the scoring rules. Run the capture command to build your own labelled evaluation set. A missing human score means no one has graded the claims.</p><details><summary>Example results</summary>'+pretty(r)+'</details><details><summary>Classifier · saved test predictions</summary>'+pretty(m.classifier)+'</details>'+
+ m.checks.map(c=>'<div class="between box"><span>'+esc(c.case)+'</span>'+badge(c.passed?'Passed':'Failed',c.passed?'clear':'blocked')+'</div>').join('')+'</section>';return
+ }
+ if(section==='operations'){
+ area.innerHTML=cards([['Requests',m.requests],['Server errors',m.errors_5xx],['Client errors',m.errors_4xx],['p95 (ms)',m.p95_ms],['Tool errors',m.tool_failures]])+
+ '<section class="panel"><h2>Runtime status</h2><p>Latency uses the latest '+m.samples+' requests. Counters reset when the service restarts.</p><a href="/docs" target="_blank">API documentation ↗</a> · <a href="/metrics" target="_blank">Metrics ↗</a>'+pretty(m)+'</section>';return
+ }
+ el('heading').innerHTML='<div class="kicker">FY2024 · Project tools</div><h1>Run an analysis</h1>';
+ area.innerHTML='<div class="cols"><section class="panel"><form class="stack" id="toolform"><label>Company<select id="market">'+options({india:'Infosys · India',us:'Apple · US'})+'</select></label><label>Task<select id="action">'+options(labels)+'</select></label><label id="qlabel">Question<textarea rows="3" maxlength="600" id="query" placeholder="Show the FY2024 current ratio"></textarea></label><label id="consent"><input type="checkbox" id="online"> Send this question and any selected excerpts to Gemini</label><button id="start" class="primary">Run selected tool</button><small id="feedback" role="status"></small></form><h3>Recent runs</h3><div class="stack" id="runs"></div></section><section class="panel" id="job">Choose a tool or open a previous result. A model suggestion needs analyst review.</section></div>';
+ const market=el('market'),task=el('action'),go=el('start'),msg=el('feedback'),q=el('query'),online=el('online'),runs=el('runs');
+ market.value=data.market;
+ function state(){
+ const net=['answer','planner'].includes(task.value);
+ el('qlabel').hidden=!(net||task.value==='retrieve');q.required=!el('qlabel').hidden;el('consent').hidden=!net;
+ online.checked=false;online.required=net;go.disabled=!m.tools||(net&&!m.gemini);
+ msg.textContent=!m.tools?'Start with serve --tools to run project code.':net&&!m.gemini?'Restart with serve --tools --gemini for external requests.':'';
+ }
+ async function history(){
+ const key=market.value,items=await api('jobs/'+key);if(key!==market.value)return;
+ runs.replaceChildren();for(const j of items){const b=document.createElement('button');b.textContent=labels[j.action]+' · '+new Date(j.saved).toLocaleTimeString();b.onclick=()=>drawJob(j);runs.append(b)}
+ }
+ market.onchange=()=>{el('job').textContent='Choose a result.';history().catch(e=>msg.textContent=e.message)};
+ task.onchange=state;state();await history();
+ if(seq!==viewVersion)return;
+ el('toolform').onsubmit=async ev=>{
+ ev.preventDefault();go.disabled=market.disabled=task.disabled=true;msg.textContent='Running… Keep this page open.';
+ try{const item=await api('tools',{market:market.value,task:task.value,question:q.required?q.value:'',online:online.checked});if(seq!==viewVersion)return;drawJob(item);msg.textContent='Run saved.';await history()}
+ catch(e){msg.textContent=e.message}finally{go.disabled=market.disabled=task.disabled=false;online.checked=false}
+ }
+ }catch(e){if(seq===viewVersion)area.textContent=e.message}
+}
+</script></body></html>

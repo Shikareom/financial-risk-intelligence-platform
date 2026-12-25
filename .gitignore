@@ -15,3 +15,23 @@ checkpoints/
 *.safetensors
 *.pt
 *.pth
+
+data/processed/rag/
+# Financial Risk Intelligence Platform | private runtime files
+.env.*
+!.env.example
+*.env
+.streamlit/secrets.toml
+*.key
+*.pem
+*.p12
+*.pfx
+/data/raw/
+/data/processed/rag/
+/models/
+/outputs/
+*.sqlite*
+*.db
+*.db-wal
+*.db-shm
+private-backup-*.zip

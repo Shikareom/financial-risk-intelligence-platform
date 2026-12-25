@@ -1,0 +1,12 @@
+{
+  "market": "india",
+  "question": "What was Infosys actual annual revenue in FY2035?",
+  "evidence": [],
+  "answer": {
+    "status": "generated_unverified",
+    "result": {
+      "status": "insufficient_evidence",
+      "claims": []
+    }
+  }
+}

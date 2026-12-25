@@ -1,0 +1,8 @@
+groups:
+  - name: financial-live
+    rules:
+      - alert: RiskLiveSnapshotUnavailable
+        expr: up{job="risk-ai"} == 0
+        for: 1m
+        annotations:
+          summary: Windows metrics are stale or the exporter is unreachable

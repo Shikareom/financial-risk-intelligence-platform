@@ -2,6 +2,13 @@ import json
 import os
 import urllib.request
 import urllib.error
+from pathlib import Path
+from dotenv import load_dotenv
+
+
+# Load environment variables from the project root
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
 
 
 SCHEMA = {
